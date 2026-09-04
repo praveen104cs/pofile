@@ -4,538 +4,260 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Praveen Kumar | CSE Student</title>
+    <title>Barika Praveen Kumar | CSE Student</title>
 
     <style>
-        /* =========================
-           GLOBAL STYLES
-        ========================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
-            line-height: 1.6;
-        }
-
-        /* =========================
-           NAVBAR
-        ========================== */
-
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(10px);
-        }
-
-        .navbar {
-            max-width: 1200px;
-            margin: auto;
-            padding: 18px 30px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: #38bdf8;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #e2e8f0;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #38bdf8;
-        }
-
-        .menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 28px;
-            cursor: pointer;
-        }
-
-        /* =========================
-           HERO SECTION
-        ========================== */
-
-        .hero {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: auto;
-            padding: 120px 30px 70px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-        }
-
-        .hero-content {
-            max-width: 700px;
-        }
-
-        .welcome {
-            color: #38bdf8;
-            font-weight: bold;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            margin-bottom: 10px;
-        }
-
-        .hero h1 span {
-            color: #38bdf8;
-        }
-
-        .hero h2 {
-            color: #cbd5e1;
-            font-size: 25px;
-            margin-bottom: 20px;
-        }
-
-        .hero-text {
-            color: #94a3b8;
-            font-size: 18px;
-        }
-
-        .hero-buttons {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 13px 25px;
-            background: #38bdf8;
-            color: #0f172a;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(56, 189, 248, 0.3);
-        }
-
-        .btn.secondary {
-            background: transparent;
-            color: #38bdf8;
-            border: 2px solid #38bdf8;
-        }
-
-        /* =========================
-           PROFILE CARD
-        ========================== */
-
-        .hero-card {
-            width: 300px;
-            padding: 40px 20px;
-
-            text-align: center;
-
-            border: 1px solid #334155;
-            border-radius: 20px;
-
-            background: #1e293b;
-
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-        }
-
-        .profile-circle {
-            width: 150px;
-            height: 150px;
-
-            margin: auto;
-            margin-bottom: 20px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 50%;
-
-            background: #38bdf8;
-            color: #0f172a;
-
-            font-size: 50px;
-            font-weight: bold;
-        }
-
-        .hero-card h3 {
-            font-size: 24px;
-        }
-
-        .hero-card p {
-            color: #94a3b8;
-        }
-
-        /* =========================
-           SECTIONS
-        ========================== */
-
-        .section {
-            max-width: 1200px;
-            margin: auto;
-            padding: 100px 30px;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 38px;
-            margin-bottom: 60px;
-        }
-
-        .section-title::after {
-            content: "";
-            display: block;
-
-            width: 70px;
-            height: 4px;
-
-            background: #38bdf8;
-
-            margin: 15px auto;
-            border-radius: 5px;
-        }
-
-        /* =========================
-           ABOUT
-        ========================== */
-
-        .about-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-text h3 {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
-
-        .about-text p {
-            color: #94a3b8;
-            margin-bottom: 18px;
-        }
-
-        .education {
-            margin-top: 30px;
-            padding: 25px;
-
-            background: #1e293b;
-            border-left: 4px solid #38bdf8;
-
-            border-radius: 10px;
-        }
-
-        .education h3 {
-            font-size: 22px;
-        }
-
-        .about-box {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .info-card {
-            background: #1e293b;
-            padding: 25px;
-            border-radius: 15px;
-            text-align: center;
-
-            border: 1px solid #334155;
-
-            transition: 0.3s;
-        }
-
-        .info-card:hover {
-            transform: translateY(-5px);
-            border-color: #38bdf8;
-        }
-
-        .info-card h3 {
-            font-size: 35px;
-        }
-
-        .info-card h4 {
-            margin: 10px 0;
-        }
-
-        .info-card p {
-            color: #94a3b8;
-        }
-
-        /* =========================
-           SKILLS
-        ========================== */
-
-        .skills-section {
-            background: #111c31;
-            max-width: none;
-        }
-
-        .skills-container {
-            max-width: 1140px;
-            margin: auto;
-
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .skill-card {
-            padding: 35px;
-            background: #1e293b;
-            border-radius: 15px;
-            text-align: center;
-
-            border: 1px solid #334155;
-
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-8px);
-            border-color: #38bdf8;
-        }
-
-        .skill-icon {
-            font-size: 50px;
-            margin-bottom: 20px;
-        }
-
-        .skill-card h3 {
-            font-size: 24px;
-            margin-bottom: 12px;
-        }
-
-        .skill-card p {
-            color: #94a3b8;
-        }
-
-        /* =========================
-           HOBBIES
-        ========================== */
-
-        .hobbies-container {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .hobby-card {
-            padding: 35px;
-            background: #1e293b;
-
-            text-align: center;
-
-            border-radius: 15px;
-            border: 1px solid #334155;
-
-            transition: 0.3s;
-        }
-
-        .hobby-card:hover {
-            transform: translateY(-8px);
-            border-color: #38bdf8;
-        }
-
-        .hobby-card span {
-            font-size: 50px;
-        }
-
-        .hobby-card h3 {
-            margin: 15px 0 10px;
-            font-size: 23px;
-        }
-
-        .hobby-card p {
-            color: #94a3b8;
-        }
-
-        /* =========================
-           CONTACT
-        ========================== */
-
-        .contact-section {
-            text-align: center;
-        }
-
-        .contact-intro {
-            color: #94a3b8;
-            margin-bottom: 40px;
-        }
-
-        .contact-container {
-            display: flex;
-            justify-content: center;
-        }
-
-        .contact-card {
-            width: 600px;
-            padding: 35px;
-
-            background: #1e293b;
-            border-radius: 15px;
-
-            border: 1px solid #334155;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-
-            text-align: left;
-
-            padding: 20px 0;
-            border-bottom: 1px solid #334155;
-        }
-
-        .contact-item:last-child {
-            border-bottom: none;
-        }
-
-        .contact-item > span {
-            font-size: 30px;
-        }
-
-        .contact-item h3 {
-            margin-bottom: 3px;
-        }
-
-        .contact-item p,
-        .contact-item a {
-            color: #94a3b8;
-        }
-
-        .contact-item a {
-            text-decoration: none;
-        }
-
-        .contact-item a:hover {
-            color: #38bdf8;
-        }
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        footer {
-            padding: 30px;
-            text-align: center;
-            background: #020617;
-            color: #94a3b8;
-        }
-
-        footer p {
-            margin: 5px;
-        }
-
-        /* =========================
-           RESPONSIVE DESIGN
-        ========================== */
-
-        @media (max-width: 800px) {
-
-            .nav-links {
-                position: absolute;
-                top: 70px;
-                right: 0;
-
-                width: 100%;
-
-                display: none;
-                flex-direction: column;
-
-                background: #0f172a;
-
-                padding: 20px;
-
-                text-align: center;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 130px;
-            }
-
-            .hero h1 {
-                font-size: 40px;
-            }
-
-            .hero h2 {
-                font-size: 20px;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-                flex-wrap: wrap;
-            }
-
-            .about-container {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-container {
-                grid-template-columns: 1fr;
-            }
-
-            .hobbies-container {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-card {
-                width: 280px;
-            }
-        }
-    </style>
+:root{
+    --bg:#050816;
+    --bg2:#0a1022;
+    --card:rgba(15,23,42,.68);
+    --card2:rgba(17,28,51,.82);
+    --text:#f8fafc;
+    --muted:#9aa9bf;
+    --line:rgba(148,163,184,.15);
+    --cyan:#22d3ee;
+    --blue:#3b82f6;
+    --violet:#8b5cf6;
+    --pink:#ec4899;
+    --shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+html{scroll-padding-top:88px}
+body{
+    font-family:Inter,Segoe UI,Arial,sans-serif;
+    color:var(--text);
+    line-height:1.7;
+    background:
+      radial-gradient(circle at 10% 5%,rgba(34,211,238,.14),transparent 26%),
+      radial-gradient(circle at 90% 15%,rgba(139,92,246,.16),transparent 28%),
+      radial-gradient(circle at 50% 80%,rgba(59,130,246,.08),transparent 30%),
+      var(--bg);
+    overflow-x:hidden;
+}
+body:before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background-image:
+      linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:44px 44px;
+    mask-image:linear-gradient(to bottom,#000,transparent 85%);
+}
+a{color:inherit}
+
+header{
+    position:fixed;top:0;left:0;width:100%;z-index:1000;
+    background:rgba(5,8,22,.62);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+}
+.navbar{
+    max-width:1180px;margin:auto;padding:15px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+    font-size:26px;font-weight:900;letter-spacing:-1px;
+    background:linear-gradient(90deg,var(--cyan),#60a5fa,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+    position:relative;text-decoration:none;color:#dce6f5;
+    font-weight:600;font-size:15px;transition:.3s;
+}
+.nav-links a:after{
+    content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    border-radius:10px;transition:.3s;
+}
+.nav-links a:hover{color:#fff}.nav-links a:hover:after{width:100%}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:28px;cursor:pointer}
+
+.hero{
+    min-height:100vh;max-width:1180px;margin:auto;padding:125px 28px 85px;
+    display:flex;align-items:center;justify-content:space-between;gap:70px;
+    position:relative;
+}
+.hero:before{
+    content:"";position:absolute;width:360px;height:360px;border-radius:50%;
+    background:rgba(34,211,238,.09);filter:blur(80px);left:-160px;top:180px;z-index:-1;
+}
+.hero-content{max-width:720px;animation:rise .9s ease both}
+.welcome{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--cyan);font-weight:800;letter-spacing:1.8px;font-size:12px;
+    padding:8px 14px;border:1px solid rgba(34,211,238,.25);
+    background:rgba(34,211,238,.07);border-radius:999px;margin-bottom:18px;
+}
+.welcome:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.hero h1{
+    font-size:clamp(44px,6vw,72px);line-height:1.04;letter-spacing:-3px;margin-bottom:20px;
+}
+.hero h1 span{
+    background:linear-gradient(90deg,var(--cyan),#60a5fa,var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h2{font-size:clamp(19px,2.8vw,27px);color:#d6e1ef;font-weight:600;margin-bottom:18px}
+.hero-text{font-size:18px;color:var(--muted);max-width:650px}
+.hero-buttons{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:13px 23px;text-decoration:none;border-radius:12px;font-weight:800;
+    transition:.3s;border:1px solid transparent;
+}
+.btn:not(.secondary){
+    color:#04111d;background:linear-gradient(135deg,var(--cyan),#60a5fa,var(--violet));
+    box-shadow:0 12px 35px rgba(34,211,238,.18);
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(34,211,238,.25)}
+.btn.secondary{color:#d9f9ff;border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.05)}
+.btn.secondary:hover{background:rgba(34,211,238,.12)}
+
+.hero-card{
+    width:330px;padding:38px 25px;text-align:center;position:relative;overflow:hidden;
+    background:linear-gradient(145deg,rgba(17,28,51,.88),rgba(10,16,34,.7));
+    border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);
+    animation:float 5s ease-in-out infinite;
+}
+.hero-card:before{
+    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    top:-125px;right:-80px;background:rgba(139,92,246,.20);filter:blur(20px);
+}
+.hero-card:after{
+    content:"";position:absolute;width:170px;height:170px;border-radius:50%;
+    bottom:-100px;left:-80px;background:rgba(34,211,238,.12);filter:blur(20px);
+}
+.profile-circle{
+    width:158px;height:158px;margin:auto auto 22px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;position:relative;z-index:1;
+    font-size:46px;font-weight:950;color:#06111d;
+    background:linear-gradient(135deg,var(--cyan),#60a5fa,var(--violet));
+    border:7px solid rgba(255,255,255,.07);
+    box-shadow:0 0 0 10px rgba(34,211,238,.05),0 20px 55px rgba(34,211,238,.22);
+}
+.hero-card h3{font-size:24px;position:relative;z-index:1}
+.hero-card p{color:var(--muted);position:relative;z-index:1}
+
+.section{max-width:1180px;margin:auto;padding:105px 28px}
+.section-title{
+    text-align:center;font-size:clamp(32px,5vw,43px);
+    letter-spacing:-1.5px;margin-bottom:65px;
+}
+.section-title:after{
+    content:"";display:block;width:72px;height:4px;margin:15px auto;
+    border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));
+    box-shadow:0 0 18px rgba(34,211,238,.25);
+}
+
+.about-container{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}
+.about-text h3{font-size:30px;margin-bottom:14px}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.education{
+    margin-top:28px;padding:25px;border-radius:17px;
+    background:linear-gradient(145deg,rgba(17,28,51,.82),rgba(11,18,35,.72));
+    border:1px solid var(--line);border-left:4px solid var(--cyan);
+    box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+.education h3{font-size:22px;margin-bottom:8px}
+.about-box{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.info-card,.skill-card,.hobby-card{
+    background:linear-gradient(145deg,rgba(17,28,51,.76),rgba(11,18,35,.65));
+    border:1px solid var(--line);border-radius:19px;
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    transition:.35s;position:relative;overflow:hidden;
+}
+.info-card:before,.skill-card:before,.hobby-card:before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(34,211,238,.06),transparent 55%,rgba(139,92,246,.05));
+    opacity:0;transition:.35s;
+}
+.info-card:hover,.skill-card:hover,.hobby-card:hover{
+    transform:translateY(-9px);border-color:rgba(34,211,238,.38);
+    box-shadow:0 22px 50px rgba(0,0,0,.24);
+}
+.info-card:hover:before,.skill-card:hover:before,.hobby-card:hover:before{opacity:1}
+.info-card{padding:27px;text-align:center}
+.info-card h3{font-size:34px}.info-card h4{margin:8px 0}.info-card p{color:var(--muted)}
+
+.skills-section{
+    max-width:none;
+    background:linear-gradient(180deg,rgba(10,16,34,.2),rgba(10,16,34,.88),rgba(10,16,34,.2));
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.skills-container{max-width:1140px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.skill-card{padding:36px 28px;text-align:center}
+.skill-icon{
+    width:76px;height:76px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;
+    font-size:40px;border-radius:22px;background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.13);
+}
+.skill-card h3{font-size:23px;margin-bottom:10px}.skill-card p{color:var(--muted)}
+
+.hobbies-container{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hobby-card{padding:36px 28px;text-align:center}
+.hobby-card span{
+    display:flex;width:76px;height:76px;margin:0 auto;align-items:center;justify-content:center;
+    font-size:40px;border-radius:22px;background:rgba(139,92,246,.08);
+    border:1px solid rgba(139,92,246,.14);
+}
+.hobby-card h3{margin:17px 0 9px;font-size:22px}.hobby-card p{color:var(--muted)}
+
+.contact-section{text-align:center}
+.contact-intro{color:var(--muted);margin-bottom:40px}
+.contact-container{display:flex;justify-content:center}
+.contact-card{
+    width:min(670px,100%);padding:18px 35px;
+    background:linear-gradient(145deg,rgba(17,28,51,.82),rgba(10,16,34,.75));
+    border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+}
+.contact-item{
+    display:flex;align-items:center;gap:20px;text-align:left;
+    padding:22px 0;border-bottom:1px solid var(--line);
+}
+.contact-item:last-child{border-bottom:none}
+.contact-item>span{
+    min-width:45px;height:45px;display:flex;align-items:center;justify-content:center;
+    font-size:25px;border-radius:13px;background:rgba(34,211,238,.07);
+}
+.contact-item h3{margin-bottom:2px}.contact-item p,.contact-item a{color:var(--muted)}
+.contact-item a{text-decoration:none;word-break:break-word;transition:.3s}
+.contact-item a:hover{color:var(--cyan)}
+
+footer{
+    padding:36px 20px;text-align:center;background:#03050e;color:var(--muted);
+    border-top:1px solid var(--line);
+}
+footer p{margin:5px}
+
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+@media(max-width:900px){
+    .hero{gap:40px}.about-container{grid-template-columns:1fr}
+    .skills-container,.hobbies-container{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+    .navbar{padding:15px 20px}
+    .nav-links{
+        position:absolute;top:68px;left:0;width:100%;display:none;
+        flex-direction:column;gap:0;background:rgba(5,8,22,.97);
+        padding:10px 20px 20px;text-align:center;border-bottom:1px solid var(--line)
+    }
+    .nav-links li{padding:11px}.nav-links.active{display:flex}.menu-btn{display:block}
+    .hero{flex-direction:column;text-align:center;padding:120px 20px 70px}
+    .hero-text{margin:auto}.hero-buttons{justify-content:center}
+    .hero-card{width:min(330px,100%)}
+    .section{padding:85px 20px}
+    .about-box,.skills-container,.hobbies-container{grid-template-columns:1fr}
+    .contact-card{padding:15px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+    *,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -580,7 +302,7 @@
             </p>
 
             <h1>
-                Hi, I'm <span>Praveen Kumar</span>
+                Hi, I'm <span>Barika Praveen Kumar</span>
             </h1>
 
             <h2>
@@ -591,6 +313,10 @@
                 I'm passionate about programming, web development,
                 and Artificial Intelligence. I enjoy learning new
                 technologies and building creative solutions.
+            </p>
+
+            <p style="margin-top:18px;color:#8192aa;font-size:14px;">
+                Currently learning • Full-Stack Development • AI • Modern Web Technologies
             </p>
 
             <div class="hero-buttons">
@@ -615,7 +341,7 @@
             </div>
 
             <h3>
-                Praveen Kumar
+                Barika Praveen Kumar
             </h3>
 
             <p>
@@ -650,7 +376,7 @@
                 </h3>
 
                 <p>
-                    My name is <strong>Praveen Kumar</strong>.
+                    My name is <strong>Barika Praveen Kumar</strong>.
                     I am a third-year B.Tech Computer Science Engineering
                     student studying at CMR University.
                 </p>
@@ -679,7 +405,7 @@
                     </p>
 
                     <p>
-                        3rd Year
+                        B.Tech CSE Student
                     </p>
 
                 </div>
@@ -924,8 +650,8 @@
                             Email
                         </h3>
 
-                        <a href="mailto:pravi@gmail.com">
-                            pravi@gmail.com
+                        <a href="mailto:praveenbpraveen601@gmail.com">
+                            praveenbpraveen601@gmail.com
                         </a>
 
                     </div>
@@ -945,8 +671,8 @@
                             Phone
                         </h3>
 
-                        <a href="tel:8978961319">
-                            +91 8978961319
+                        <a href="tel:7019029429">
+                            +91 7019029429
                         </a>
 
                     </div>
@@ -989,7 +715,7 @@
 
         <p>
             © <span id="year"></span>
-            Praveen Kumar. All Rights Reserved.
+            Barika Praveen Kumar. All Rights Reserved.
         </p>
 
         <p>
@@ -1044,3 +770,4 @@
 
 </body>
 </html>
+
